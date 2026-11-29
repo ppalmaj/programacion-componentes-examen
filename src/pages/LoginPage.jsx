@@ -25,6 +25,8 @@ function LoginPage() {
             );
 
             alert("Usuario registrado");
+            setEmail("");
+            setPassword("");
 
         } catch (error) {
 
@@ -45,6 +47,8 @@ function LoginPage() {
             );
 
             alert("Sesión iniciada");
+            setEmail("");
+            setPassword("");
 
         } catch (error) {
 
@@ -61,6 +65,9 @@ function LoginPage() {
             await signOut(auth);
 
             alert("Sesión cerrada");
+
+            setEmail("");
+            setPassword("");
 
         } catch (error) {
 
@@ -84,112 +91,116 @@ function LoginPage() {
 
     return (
 
-    <div className="container py-4">
+        <div className="container py-4">
 
-        <div className="row justify-content-center">
+            <div className="row justify-content-center">
 
-            <div className="col-12 col-md-8 col-lg-6">
+                <div className="col-12 col-md-8 col-lg-6">
 
-                <div className="card shadow border-0">
+                    <div className="card shadow border-0">
 
-                    <div className="card-header bg-primary text-white">
+                        <div className="card-header bg-primary text-white">
 
-                        <h2 className="mb-0">
-                            🔐 Firebase Authentication
-                        </h2>
-
-                    </div>
-
-                    <div className="card-body">
-
-                        <p className="text-muted">
-
-                            Registra usuarios, inicia sesión y
-                            administra la autenticación utilizando
-                            Firebase Authentication.
-
-                        </p>
-
-                        <div className="mb-3">
-
-                            <label className="form-label fw-bold">
-                                Correo Electrónico
-                            </label>
-
-                            <input
-                                type="email"
-                                className="form-control"
-                                value={email}
-                                onChange={(e) =>
-                                    setEmail(e.target.value)
-                                }
-                            />
+                            <h2 className="mb-0">
+                                🔐 Firebase Authentication
+                            </h2>
 
                         </div>
 
-                        <div className="mb-4">
+                        <div className="card-body">
 
-                            <label className="form-label fw-bold">
-                                Contraseña
-                            </label>
+                            <p className="text-muted">
 
-                            <input
-                                type="password"
-                                className="form-control"
-                                value={password}
-                                onChange={(e) =>
-                                    setPassword(e.target.value)
-                                }
-                            />
+                                Registra usuarios, inicia sesión y
+                                administra la autenticación utilizando
+                                Firebase Authentication.
 
-                        </div>
+                            </p>
 
-                        {usuario && (
+                            <div className="mb-3">
 
-                            <div className="alert alert-success">
+                                <label className="form-label fw-bold">
+                                    Correo Electrónico
+                                </label>
 
-                                <h5>
-                                    ✅ Usuario Conectado
-                                </h5>
-
-                                <p className="mb-1">
-                                    <strong>Email:</strong>
-                                    {" "}
-                                    {usuario.email}
-                                </p>
-
-                                <p className="mb-0">
-                                    <strong>UID:</strong>
-                                    {" "}
-                                    {usuario.uid}
-                                </p>
+                                <input
+                                    type="email"
+                                    className="form-control"
+                                    value={email}
+                                    disabled={usuario}
+                                    onChange={(e) =>
+                                        setEmail(e.target.value)
+                                    }
+                                />
 
                             </div>
 
-                        )}
+                            <div className="mb-4">
 
-                        <div className="d-grid gap-2">
+                                <label className="form-label fw-bold">
+                                    Contraseña
+                                </label>
 
-                            <button
-                                className="btn btn-primary"
-                                onClick={registrar}
-                            >
-                                👤 Registrarse
-                            </button>
+                                <input
+                                    type="password"
+                                    className="form-control"
+                                    value={password}
+                                    disabled={usuario}
+                                    onChange={(e) =>
+                                        setPassword(e.target.value)
+                                    }
+                                />
 
-                            <button
-                                className="btn btn-success"
-                                onClick={iniciarSesion}
-                            >
-                                🔓 Iniciar Sesión
-                            </button>
+                            </div>
 
-                            <button
-                                className="btn btn-danger"
-                                onClick={cerrarSesion}
-                            >
-                                🚪 Cerrar Sesión
-                            </button>
+                            {usuario && (
+
+                                <div className="alert alert-success">
+
+                                    <h5>
+                                        ✅ Usuario Conectado
+                                    </h5>
+
+                                    <p className="mb-1">
+                                        <strong>Email:</strong>
+                                        {" "}
+                                        {usuario.email}
+                                    </p>
+
+                                    <p className="mb-0">
+                                        <strong>UID:</strong>
+                                        {" "}
+                                        {usuario.uid}
+                                    </p>
+
+                                </div>
+
+                            )}
+
+                            <div className="d-grid gap-2">
+
+                                <button
+                                    className="btn btn-primary"
+                                    onClick={registrar}
+                                >
+                                    👤 Registrarse
+                                </button>
+
+                                <button
+                                    className="btn btn-success"
+                                    onClick={iniciarSesion}
+                                >
+                                    🔓 Iniciar Sesión
+                                </button>
+
+                                <button
+                                    className="btn btn-danger"
+                                    onClick={cerrarSesion}
+                                >
+                                    🚪 Cerrar Sesión
+                                </button>
+
+                            </div>
 
                         </div>
 
@@ -200,8 +211,6 @@ function LoginPage() {
             </div>
 
         </div>
-
-    </div>
 
     );
 }

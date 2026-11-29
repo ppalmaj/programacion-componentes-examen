@@ -87,7 +87,7 @@ function FormPage() {
                     <div className="card-header bg-success text-white">
 
                         <h2 className="mb-0">
-                            📝 Registro de Cliente
+                            📝 Formulario de registro
                         </h2>
 
                     </div>
