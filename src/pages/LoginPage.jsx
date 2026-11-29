@@ -84,88 +84,124 @@ function LoginPage() {
 
     return (
 
-        <div className="container mt-4">
+    <div className="container py-4">
 
-            <h1>
-                Firebase Authentication
-            </h1>
+        <div className="row justify-content-center">
 
-            <div className="mb-3">
+            <div className="col-12 col-md-8 col-lg-6">
 
-                <label className="form-label">
-                    Correo
-                </label>
+                <div className="card shadow border-0">
 
-                <input
-                    type="email"
-                    className="form-control"
-                    value={email}
-                    onChange={(e) =>
-                        setEmail(e.target.value)
-                    }
-                />
+                    <div className="card-header bg-primary text-white">
 
-            </div>
-
-            <div className="mb-3">
-
-                <label className="form-label">
-                    Contraseña
-                </label>
-
-                <input
-                    type="password"
-                    className="form-control"
-                    value={password}
-                    onChange={(e) =>
-                        setPassword(e.target.value)
-                    }
-                />
-
-            </div>
-
-            {
-                usuario && (
-                    <div className="alert alert-success">
-
-                        <p>
-                            <strong>Usuario conectado:</strong>
-                            {" "}
-                            {usuario.email}
-                        </p>
-
-                        <p className="mb-0">
-                            <strong>UID:</strong>
-                            {" "}
-                            {usuario.uid}
-                        </p>
+                        <h2 className="mb-0">
+                            🔐 Firebase Authentication
+                        </h2>
 
                     </div>
-                )
-            }
 
-            <button
-                className="btn btn-primary me-2"
-                onClick={registrar}
-            >
-                Registrarse
-            </button>
+                    <div className="card-body">
 
-            <button
-                className="btn btn-success me-2"
-                onClick={iniciarSesion}
-            >
-                Iniciar Sesión
-            </button>
+                        <p className="text-muted">
 
-            <button
-                className="btn btn-danger"
-                onClick={cerrarSesion}
-            >
-                Cerrar Sesión
-            </button>
+                            Registra usuarios, inicia sesión y
+                            administra la autenticación utilizando
+                            Firebase Authentication.
+
+                        </p>
+
+                        <div className="mb-3">
+
+                            <label className="form-label fw-bold">
+                                Correo Electrónico
+                            </label>
+
+                            <input
+                                type="email"
+                                className="form-control"
+                                value={email}
+                                onChange={(e) =>
+                                    setEmail(e.target.value)
+                                }
+                            />
+
+                        </div>
+
+                        <div className="mb-4">
+
+                            <label className="form-label fw-bold">
+                                Contraseña
+                            </label>
+
+                            <input
+                                type="password"
+                                className="form-control"
+                                value={password}
+                                onChange={(e) =>
+                                    setPassword(e.target.value)
+                                }
+                            />
+
+                        </div>
+
+                        {usuario && (
+
+                            <div className="alert alert-success">
+
+                                <h5>
+                                    ✅ Usuario Conectado
+                                </h5>
+
+                                <p className="mb-1">
+                                    <strong>Email:</strong>
+                                    {" "}
+                                    {usuario.email}
+                                </p>
+
+                                <p className="mb-0">
+                                    <strong>UID:</strong>
+                                    {" "}
+                                    {usuario.uid}
+                                </p>
+
+                            </div>
+
+                        )}
+
+                        <div className="d-grid gap-2">
+
+                            <button
+                                className="btn btn-primary"
+                                onClick={registrar}
+                            >
+                                👤 Registrarse
+                            </button>
+
+                            <button
+                                className="btn btn-success"
+                                onClick={iniciarSesion}
+                            >
+                                🔓 Iniciar Sesión
+                            </button>
+
+                            <button
+                                className="btn btn-danger"
+                                onClick={cerrarSesion}
+                            >
+                                🚪 Cerrar Sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
+
+    </div>
 
     );
 }

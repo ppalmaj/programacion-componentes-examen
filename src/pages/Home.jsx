@@ -41,24 +41,49 @@ function Home() {
         nuevoCarrito.splice(index, 1);
 
         setCart(nuevoCarrito);
-
     };
 
     return (
-        <div className="container mt-4">
 
-            <h1 className="mb-4">
-                Tienda React
-            </h1>
+        <div className="container py-4">
+
+            <div className="bg-primary text-white p-4 rounded shadow mb-5">
+
+                <h1 className="display-5 fw-bold">
+                    💻 Tienda Tecnológica
+                </h1>
+
+                <p className="mb-0">
+                    Aplicación desarrollada con React,
+                    Bootstrap y Firebase para el examen de
+                    Programación de Componentes.
+                </p>
+
+            </div>
+
+            <div className="mb-4">
+
+                <h2>
+                    🛍️ Productos Disponibles
+                </h2>
+
+                <p className="text-muted">
+                    Selecciona los productos que deseas agregar
+                    al carrito.
+                </p>
+
+            </div>
 
             <div className="row">
 
                 {products.map(product => (
+
                     <ProductCard
                         key={product.id}
                         product={product}
                         onAdd={addToCart}
                     />
+
                 ))}
 
             </div>
@@ -69,9 +94,8 @@ function Home() {
             />
 
         </div>
+
     );
-
-
 }
 
 export default Home;

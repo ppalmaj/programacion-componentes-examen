@@ -75,91 +75,123 @@ function FormPage() {
     };
 
     return (
-        <div className="container mt-4">
 
-            <h1>Formulario de Contacto</h1>
+    <div className="container py-4">
 
-            <form onSubmit={guardar}>
+        <div className="row justify-content-center">
 
-                <div className="mb-3">
+            <div className="col-12 col-md-8 col-lg-6">
 
-                    <label className="form-label">
-                        Nombre
-                    </label>
+                <div className="card shadow border-0">
 
-                    <input
-                        type="text"
-                        className="form-control"
-                        value={nombre}
-                        onChange={(e) =>
-                            setNombre(e.target.value)
-                        }
-                    />
+                    <div className="card-header bg-success text-white">
 
-                    {errores.nombre && (
-                        <div className="text-danger mt-1">
-                            {errores.nombre}
-                        </div>
-                    )}
+                        <h2 className="mb-0">
+                            📝 Registro de Cliente
+                        </h2>
+
+                    </div>
+
+                    <div className="card-body">
+
+                        <p className="text-muted">
+
+                            Complete el siguiente formulario para
+                            registrar la información en Firebase
+                            Firestore.
+
+                        </p>
+
+                        <form onSubmit={guardar}>
+
+                            <div className="mb-3">
+
+                                <label className="form-label fw-bold">
+                                    Nombre
+                                </label>
+
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    value={nombre}
+                                    onChange={(e) =>
+                                        setNombre(e.target.value)
+                                    }
+                                />
+
+                                {errores.nombre && (
+                                    <div className="text-danger mt-1">
+                                        {errores.nombre}
+                                    </div>
+                                )}
+
+                            </div>
+
+                            <div className="mb-3">
+
+                                <label className="form-label fw-bold">
+                                    Correo Electrónico
+                                </label>
+
+                                <input
+                                    type="email"
+                                    className="form-control"
+                                    value={correo}
+                                    onChange={(e) =>
+                                        setCorreo(e.target.value)
+                                    }
+                                />
+
+                                {errores.correo && (
+                                    <div className="text-danger mt-1">
+                                        {errores.correo}
+                                    </div>
+                                )}
+
+                            </div>
+
+                            <div className="mb-4">
+
+                                <label className="form-label fw-bold">
+                                    Teléfono
+                                </label>
+
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    value={telefono}
+                                    onChange={(e) =>
+                                        setTelefono(e.target.value)
+                                    }
+                                />
+
+                                {errores.telefono && (
+                                    <div className="text-danger mt-1">
+                                        {errores.telefono}
+                                    </div>
+                                )}
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="btn btn-success w-100"
+                            >
+                                💾 Guardar Cliente
+                            </button>
+
+                        </form>
+
+                    </div>
 
                 </div>
 
-                <div className="mb-3">
-
-                    <label className="form-label">
-                        Correo
-                    </label>
-
-                    <input
-                        type="email"
-                        className="form-control"
-                        value={correo}
-                        onChange={(e) =>
-                            setCorreo(e.target.value)
-                        }
-                    />
-
-                    {errores.correo && (
-                        <div className="text-danger mt-1">
-                            {errores.correo}
-                        </div>
-                    )}
-
-                </div>
-
-                <div className="mb-3">
-
-                    <label className="form-label">
-                        Teléfono
-                    </label>
-
-                    <input
-                        type="text"
-                        className="form-control"
-                        value={telefono}
-                        onChange={(e) =>
-                            setTelefono(e.target.value)
-                        }
-                    />
-
-                    {errores.telefono && (
-                        <div className="text-danger mt-1">
-                            {errores.telefono}
-                        </div>
-                    )}
-
-                </div>
-
-                <button
-                    type="submit"
-                    className="btn btn-success"
-                >
-                    Guardar
-                </button>
-
-            </form>
+            </div>
 
         </div>
+
+    </div>
+
     );
 }
 

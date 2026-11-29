@@ -32,88 +32,120 @@ function Cart({ cart, onRemove }) {
 
     return (
 
-        <div className="mt-5">
+        <div className="card shadow border-0 mt-5">
 
-            <h2>
-                Carrito ({cart.length} productos)
-            </h2>
+            <div className="card-header bg-success text-white">
 
-            {
-                cart.length === 0 ? (
+                <h3 className="mb-0">
+                    🛒 Resumen de Compra
+                </h3>
 
-                    <div className="alert alert-warning">
-                        No hay productos en el carrito.
-                    </div>
+            </div>
 
-                ) : (
+            <div className="card-body">
 
-                    <>
-                        <ul className="list-group">
+                {
+                    cart.length === 0 ? (
 
-                            {productos.map(producto => (
+                        <div className="alert alert-warning text-center">
 
-                                <li
-                                    key={producto.id}
-                                    className="list-group-item d-flex justify-content-between align-items-center"
-                                >
-
-                                    <div>
-
-                                        <strong>
-                                            {producto.name}
-                                        </strong>
-
-                                        <br />
-
-                                        Cantidad:
-                                        {" "}
-                                        {producto.cantidad}
-
-                                    </div>
-
-                                    <div>
-
-                                        <div className="text-end mb-2">
-
-                                            $
-                                            {(producto.price * producto.cantidad)
-                                                .toLocaleString()}
-
-                                        </div>
-
-                                        <button
-                                            className="btn btn-sm btn-danger"
-                                            onClick={() =>
-                                                onRemove(producto.id)
-                                            }
-                                        >
-                                            Eliminar
-                                        </button>
-
-                                    </div>
-
-                                </li>
-
-                            ))}
-
-                        </ul>
-
-                        <div className="alert alert-success mt-3">
-
-                            <strong>
-                                Total:
-                            </strong>
-
-                            {" "}
-
-                            $
-                            {total.toLocaleString()}
+                            Tu carrito está vacío.
 
                         </div>
 
-                    </>
-                )
-            }
+                    ) : (
+
+                        <>
+                            <p className="text-muted">
+
+                                Productos agregados:
+                                {" "}
+                                <strong>
+                                    {cart.length}
+                                </strong>
+
+                            </p>
+
+                            <ul className="list-group">
+
+                                {productos.map(producto => (
+
+                                    <li
+                                        key={producto.id}
+                                        className="list-group-item"
+                                    >
+
+                                        <div className="d-flex justify-content-between align-items-center">
+
+                                            <div>
+
+                                                <h5 className="mb-1">
+                                                    {producto.name}
+                                                </h5>
+
+                                                <small className="text-muted">
+
+                                                    Cantidad:
+                                                    {" "}
+                                                    {producto.cantidad}
+
+                                                </small>
+
+                                            </div>
+
+                                            <div className="text-end">
+
+                                                <div className="fw-bold text-success mb-2">
+
+                                                    $
+                                                    {(producto.price * producto.cantidad)
+                                                        .toLocaleString()}
+
+                                                </div>
+
+                                                <button
+                                                    className="btn btn-danger btn-sm"
+                                                    onClick={() =>
+                                                        onRemove(producto.id)
+                                                    }
+                                                >
+                                                    🗑️ Eliminar
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </li>
+
+                                ))}
+
+                            </ul>
+
+                            <div className="card mt-4 border-success">
+
+                                <div className="card-body text-center">
+
+                                    <h5 className="text-muted">
+                                        Total de la compra
+                                    </h5>
+
+                                    <h2 className="text-success fw-bold">
+
+                                        $
+                                        {total.toLocaleString()}
+
+                                    </h2>
+
+                                </div>
+
+                            </div>
+
+                        </>
+                    )
+                }
+
+            </div>
 
         </div>
 
