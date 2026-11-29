@@ -7,7 +7,7 @@ import {
     onAuthStateChanged
 } from "firebase/auth";
 
-import { auth } from "../services/firebase";
+import { auth } from "../services/firebase_temp";
 
 function LoginPage() {
 
