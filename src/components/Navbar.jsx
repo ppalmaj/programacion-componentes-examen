@@ -1,32 +1,38 @@
 import { Link } from "react-router-dom";
 
 function Navbar() {
+
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <nav className="navbar navbar-dark bg-dark shadow-sm">
+
             <div className="container">
 
-                <Link className="navbar-brand" to="/">
-                    Examen Programación de Componentes
+                <Link
+                    className="navbar-brand fw-bold"
+                    to="/"
+                >
+                    💻 Examen React
                 </Link>
 
-                <div className="navbar-nav">
+                <div className="d-flex gap-2">
 
                     <Link
-                        className="nav-link"
+                        className="btn btn-outline-light btn-sm"
                         to="/"
                     >
                         Inicio
                     </Link>
 
                     <Link
-                        className="nav-link"
+                        className="btn btn-outline-light btn-sm"
                         to="/formulario"
                     >
                         Formulario
                     </Link>
 
                     <Link
-                        className="nav-link"
+                        className="btn btn-outline-light btn-sm"
                         to="/login"
                     >
                         Login
@@ -35,7 +41,9 @@ function Navbar() {
                 </div>
 
             </div>
+
         </nav>
+
     );
 }
 
